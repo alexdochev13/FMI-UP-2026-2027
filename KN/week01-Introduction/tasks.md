@@ -21,18 +21,21 @@ Area: 12
 
 ```cpp
 #include <iostream>
+using namespace std;
 
 int main() {
-    double length, width;
-    std::cin >> length >> width;
+    int height = 0;
+    cout << "Insert height: ";
+    cin >> height;
+    int length = 0;
+    cout << "Insert length: ";
+    cin >> length;
 
-    double perimeter = 2 * (length + width);
-    double area = length * width;
+    int perimeter = 2 * (height + length);
+    int area = height * length;
 
-    std::cout << "Perimeter: " << perimeter << '\n';
-    std::cout << "Area: " << area << '\n';
-
-    return 0;
+    cout << perimeter << "\n";
+    cout << area << "\n";
 }
 ```
 
@@ -62,39 +65,20 @@ std::cout << a << ' ' << b << '\n';
 <details>
 <summary>Solution</summary>
 
-**С трета променлива:**
 ```cpp
 #include <iostream>
+using namespace std;
 
 int main() {
-    int a = 6;
+    int a = 5;
     int b = 12;
+    int temp = 0;
 
-    int temp = a;
+    temp = a;
     a = b;
     b = temp;
 
-    std::cout << a << ' ' << b << '\n';
-
-    return 0;
-}
-```
-
-**Бонус (без трета променлива):**
-```cpp
-#include <iostream>
-
-int main() {
-    int a = 6;
-    int b = 12;
-
-    a = a + b;
-    b = a - b;
-    a = a - b;
-
-    std::cout << a << ' ' << b << '\n';
-
-    return 0;
+    cout << a << " " << b;
 }
 ```
 
@@ -122,20 +106,29 @@ x2 = 2
 ```cpp
 #include <iostream>
 #include <cmath>
+using namespace std;
 
 int main() {
-    double a, b, c;
-    std::cin >> a >> b >> c;
+    int coeffA = 0;
+    cout << "Insert coefficient for A: ";
+    cin >> coeffA;
+    int coeffB = 0;
+    cout << "Insert coefficient for B: ";
+    cin >> coeffB;
+    int coeffC = 0;
+    cout << "Insert coefficient for C: ";
+    cin >> coeffC;
 
-    double d = b * b - 4 * a * c;
+    int discriminant = coeffB * coeffB - 4 * coeffA * coeffC;
+    if (discriminant < 0) {
+        cout << "There is no real X. ";
+    }
 
-    double x1 = (-b + std::sqrt(d)) / (2 * a);
-    double x2 = (-b - std::sqrt(d)) / (2 * a);
+    int x1 = ((-coeffB) - sqrt(discriminant)) / (2 * coeffA);
+    int x2 = ((-coeffB) + sqrt(discriminant)) / (2 * coeffA);
 
-    std::cout << "x1 = " << x1 << '\n';
-    std::cout << "x2 = " << x2 << '\n';
-
-    return 0;
+    cout << "x1 = " << x1 << "\n";
+    cout << "x2 = " << x2 << "\n";
 }
 ```
 
@@ -161,23 +154,24 @@ int main() {
 
 ```cpp
 #include <iostream>
+using namespace std;
 
 int main() {
-    int number;
-    std::cin >> number;
+    int number = 0;
+    cout << "Insert number: ";
+    cin >> number;
 
-    int lastDigit = number % 10;
-    number /= 10;
-
-    int secondDigit = number % 10;
-    number /= 10;
+    if (number < 100 || number > 999) {
+        cout << "This is not a three-digit number. ";
+    }
 
     int firstDigit = number % 10;
+    number /= 10;
+    int secondDigit = number % 10;
+    number /= 10;
+    int thirdDigit = number % 10;
 
-    int digitSum = firstDigit + secondDigit + lastDigit;
-    std::cout << digitSum << '\n';
-
-    return 0;
+    cout << "The sum of the digits is: " << firstDigit + secondDigit + thirdDigit;
 }
 ```
 
@@ -204,17 +198,15 @@ int main() {
 ```cpp
 #include <iostream>
 #include <cmath>
+using namespace std;
 
 int main() {
-    double x;
-    std::cin >> x;
+    float number = 0;
+    cout << "Insert the number: ";
+    cin >> number;
 
-    double absX = std::fabs(x);
-    int result = std::floor(absX) + 1;
-
-    std::cout << result << '\n';
-
-    return 0;
+    number = ceil(number);
+    cout << fabs(number) + 1;
 }
 ```
 
@@ -242,19 +234,23 @@ int main() {
 ```cpp
 #include <iostream>
 #include <cmath>
+using namespace std;
 
 int main() {
-    double x1, y1, x2, y2;
-    std::cin >> x1 >> y1 >> x2 >> y2;
+    int x1, x2, y1, y2;
+    cout << "Insert the number for coordinate x1: ";
+    cin >> x1;
+    cout << "Insert the number for coordinate y1: ";
+    cin >> y1;
+    cout << "Insert the number for coordinate x2: ";
+    cin >> x2;
+    cout << "Insert the number for coordinate y2: ";
+    cin >> y2;
 
-    double distance = std::sqrt(
-        std::pow(x2 - x1, 2) +
-        std::pow(y2 - y1, 2)
-    );
+    int destination = fabs((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+    destination = sqrt(destination);
 
-    std::cout << distance << '\n';
-
-    return 0;
+    cout << "The destination is: " << destination;
 }
 ```
 
